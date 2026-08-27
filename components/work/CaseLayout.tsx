@@ -9,6 +9,8 @@ import {
 import { PlatformRow } from "@/components/work/PlatformRow";
 import { StackSplit } from "@/components/work/StackSplit";
 import { StoreLink, StoreLinkList } from "@/components/work/StoreLink";
+import { CaseGallery } from "@/components/work/CaseGallery";
+import Image from "next/image";
 
 export function CaseLayout({ study }: { study: CaseStudy }) {
   const related = relatedCases(study.slug);
@@ -16,12 +18,36 @@ export function CaseLayout({ study }: { study: CaseStudy }) {
   return (
     <article className="section pt-12 md:pt-16">
       <div className="shell">
-        <p className="kicker">Case</p>
-        <h1 className="h1 mt-3">{study.title}</h1>
+        <div className="flex flex-wrap items-center gap-4">
+          {study.icon ? (
+            <Image
+              src={study.icon.src}
+              alt={study.icon.alt}
+              width={56}
+              height={56}
+              className="rounded-[10px]"
+            />
+          ) : null}
+          <div>
+            <p className="kicker">Case</p>
+            <h1 className="h1 mt-3">{study.title}</h1>
+          </div>
+        </div>
         <p className="meta mt-4">
           {[study.association, study.dates].filter(Boolean).join(" · ")}
         </p>
         <PlatformRow platforms={study.platforms} />
+
+        {study.screenshots?.length || study.visualKind === "abstract" ? (
+          <section className="mt-12">
+            <h2 className="h3">
+              {study.visualKind === "abstract" ? "Visual" : "Screens"}
+            </h2>
+            <div className="mt-4">
+              <CaseGallery study={study} />
+            </div>
+          </section>
+        ) : null}
 
         <CaseBlock title="Overview">
           <p>{study.overview}</p>
@@ -112,8 +138,30 @@ export function CaseLayout({ study }: { study: CaseStudy }) {
           </CaseBlock>
         ) : null}
 
+        {study.relatedLinks && study.relatedLinks.length > 0 ? (
+          <CaseBlock title="Related">
+            <ul className="space-y-3">
+              {study.relatedLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-cyan hover:text-ring"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label}
+                  </a>
+                  {link.note ? (
+                    <p className="mt-1 text-sm">{link.note}</p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </CaseBlock>
+        ) : null}
+
         <section className="mt-16 border-t border-hairline pt-10">
-          <h2 className="h3">Related</h2>
+          <h2 className="h3">More cases</h2>
           <ul className="mt-6 border-b border-hairline">
             {related.map((item) => (
               <li key={item.slug}>
@@ -122,7 +170,7 @@ export function CaseLayout({ study }: { study: CaseStudy }) {
                   <span className="meta">
                     {[item.association, item.dates].filter(Boolean).join(" · ")}
                   </span>
-                  <span className="meta text-tungsten">Open</span>
+                  <span className="meta text-cyan">Open</span>
                 </Link>
               </li>
             ))}

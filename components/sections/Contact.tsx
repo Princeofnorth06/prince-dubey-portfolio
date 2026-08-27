@@ -20,7 +20,7 @@ export function Contact() {
           <li>
             <a
               href={site.phone.href}
-              className="inline-flex min-h-11 items-center hover:text-tungsten-hover"
+              className="inline-flex min-h-11 items-center hover:text-cyan"
             >
               {site.phone.display}
             </a>
@@ -28,9 +28,9 @@ export function Contact() {
           <li>
             <a
               href={site.linkedin}
-              className="inline-flex min-h-11 items-center hover:text-tungsten-hover"
+              className="inline-flex min-h-11 items-center hover:text-cyan"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               LinkedIn
             </a>
@@ -38,9 +38,9 @@ export function Contact() {
           <li>
             <a
               href={site.github}
-              className="inline-flex min-h-11 items-center hover:text-tungsten-hover"
+              className="inline-flex min-h-11 items-center hover:text-cyan"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               GitHub
             </a>

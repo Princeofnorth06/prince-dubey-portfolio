@@ -14,7 +14,7 @@ export type ExperienceItem = {
 };
 
 export type SkillGroup = {
-  id: "primary" | "secondary";
+  id: "primary" | "data" | "secondary";
   label: string;
   items: string[];
 };
@@ -127,12 +127,13 @@ export const experience: ExperienceItem[] = [
 export const skills: SkillGroup[] = [
   {
     id: "primary",
-    label: "Primary",
+    label: "Application",
+    items: ["Flutter", "Dart", "GetX", "Provider"],
+  },
+  {
+    id: "data",
+    label: "Data & realtime",
     items: [
-      "Flutter",
-      "Dart",
-      "GetX",
-      "Provider",
       "Node.js",
       "Express",
       "PostgreSQL",
@@ -146,7 +147,7 @@ export const skills: SkillGroup[] = [
   },
   {
     id: "secondary",
-    label: "Tools & practice",
+    label: "Practice",
     items: [
       "CI/CD",
       "Unit Testing",

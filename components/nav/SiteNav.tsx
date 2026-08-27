@@ -21,7 +21,13 @@ export function SiteNav() {
     }
 
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
 
   useEffect(() => {
@@ -30,9 +36,18 @@ export function SiteNav() {
     first?.focus();
   }, [open]);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    function onChange() {
+      if (mq.matches) setOpen(false);
+    }
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-canvas">
-      <div className="shell flex items-center justify-between gap-4 py-2">
+    <header className="site-header">
+      <div className="relative z-50 shell flex items-center justify-between gap-4 py-2">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center font-display text-[1.125rem] font-medium tracking-[-0.02em] text-fg md:text-[1.25rem]"
@@ -63,14 +78,19 @@ export function SiteNav() {
         </button>
       </div>
 
+      {open ? (
+        <button
+          type="button"
+          className="nav-overlay md:hidden"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+        />
+      ) : null}
+
       <div
         id={panelId}
         ref={panelRef}
-        className={
-          open
-            ? "border-t border-hairline bg-surface md:hidden"
-            : "hidden"
-        }
+        className={open ? "nav-drawer md:hidden" : "hidden"}
       >
         <nav aria-label="Mobile" className="shell py-3">
           <ul className="flex flex-col">
@@ -112,7 +132,7 @@ function NavAnchor({
         href={item.href}
         className={classes}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         onClick={onClick}
       >
         {item.label}

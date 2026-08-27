@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#141210",
-          color: "#F3EEE6",
+          backgroundColor: "#07090c",
+          color: "#EEF4F8",
           padding: 72,
         }}
       >
@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
             display: "flex",
             fontSize: 16,
             letterSpacing: "0.12em",
-            color: "#7A7268",
+            color: "#26D0CE",
             textTransform: "uppercase",
           }}
         >
@@ -39,14 +39,14 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: 28,
-              color: "#B4AAA0",
+              color: "#9AADC0",
               marginTop: 20,
             }}
           >
             {site.jobTitle}
           </div>
         </div>
-        <div style={{ display: "flex", color: "#C9A27C", fontSize: 22 }}>
+        <div style={{ display: "flex", color: "#E8A54B", fontSize: 22 }}>
           {site.location.label}
         </div>
       </div>

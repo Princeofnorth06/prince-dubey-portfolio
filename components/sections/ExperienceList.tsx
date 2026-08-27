@@ -8,9 +8,9 @@ export function ExperienceList() {
         <h2 id="experience-heading" className="h2 mt-3">
           Roles
         </h2>
-        <ol className="mt-10 space-y-12">
+        <ol className="timeline">
           {experience.map((item) => (
-            <li key={item.company} className="border-t border-hairline pt-8">
+            <li key={item.company} className="timeline-item">
               <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
                 <h3 className="h3">{item.company}</h3>
                 <p className="meta">{item.dates}</p>

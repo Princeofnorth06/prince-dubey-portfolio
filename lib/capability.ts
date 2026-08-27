@@ -1,11 +1,8 @@
 /**
- * Capability gate for a future BenchCanvas (WebGL).
+ * Capability gate for BenchCanvas (WebGL / R3F).
  *
- * This HTML-first pass does not implement BenchCanvas, React Three Fiber,
- * three.js, or any 3D canvas. Do not import a canvas scene on the homepage.
- *
- * If a later phase adds BenchCanvas, mount it only when shouldMountBench()
- * returns true. HTML artifact cards remain the controls either way.
+ * Mount the workstation only when shouldMountBench() is true.
+ * CSS fallback covers mobile, reduced motion, Save-Data, and missing WebGL.
  */
 export function shouldMountBench(): boolean {
   if (typeof window === "undefined" || typeof navigator === "undefined") {
@@ -33,7 +30,7 @@ export function shouldMountBench(): boolean {
 
   if (
     typeof navigator.hardwareConcurrency === "number" &&
-    navigator.hardwareConcurrency <= 4
+    navigator.hardwareConcurrency <= 2
   ) {
     return false;
   }

@@ -11,9 +11,25 @@ export type Architecture = {
 
 export type BenchKind = "pos" | "travel" | "console";
 
+export type VisualKind = "product" | "abstract";
+
 export type StoreLinkItem = {
   label: string;
   href: string;
+};
+
+export type CaseImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
+
+export type RelatedLink = {
+  label: string;
+  href: string;
+  note?: string;
 };
 
 export type CaseStudy = {
@@ -35,11 +51,18 @@ export type CaseStudy = {
   storeLinks?: StoreLinkItem[];
   storeNote?: string;
   closingNote?: string;
+  relatedLinks?: RelatedLink[];
+  icon?: CaseImage;
+  screenshots?: CaseImage[];
+  visualKind?: VisualKind;
   bench?: {
     kind: BenchKind;
     caption: string;
   };
 };
+
+const phoneShot = { width: 1242, height: 2208 };
+const yotripShot = { width: 1020, height: 2208 };
 
 export const cases: CaseStudy[] = [
   {
@@ -83,9 +106,78 @@ export const cases: CaseStudy[] = [
         label: "Windows",
         href: "https://apps.microsoft.com/detail/9nzxs0rz8g43",
       },
+      {
+        label: "Site",
+        href: "https://www.apnabillbook.com",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "Thermal printer plugin",
+        href: "https://github.com/Princeofnorth06/apna_billbook_flutter_thermal_printer",
+        note: "Plugin repository — not the full BillBook app.",
+      },
     ],
     closingNote:
       "Also worked on Apna Driver — authentication, delivery tracking, task assignment, route management, and push notifications (Flutter, Firebase, REST).",
+    visualKind: "product",
+    icon: {
+      src: "/projects/billbook/icon.jpg",
+      alt: "Apna BillBook app icon",
+      width: 1024,
+      height: 1024,
+    },
+    screenshots: [
+      {
+        src: "/projects/billbook/screen-01.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
+      },
+      {
+        src: "/projects/billbook/screen-02.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
+      },
+      {
+        src: "/projects/billbook/screen-03.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
+      },
+      {
+        src: "/projects/billbook/screen-04.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
+      },
+      {
+        src: "/projects/billbook/screen-05.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
+      },
+      {
+        src: "/projects/billbook/screen-06.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
+      },
+      {
+        src: "/projects/billbook/play-promo-01.png",
+        alt: "Apna BillBook official Play Store graphic",
+        width: 333,
+        height: 592,
+      },
+      {
+        src: "/projects/billbook/play-promo-02.png",
+        alt: "Apna BillBook official Play Store graphic",
+        width: 333,
+        height: 592,
+      },
+      {
+        src: "/projects/billbook/official-landing.jpg",
+        alt: "Apna BillBook official landing graphic",
+        width: 1200,
+        height: 630,
+        caption: "Official landing",
+      },
+    ],
     bench: {
       kind: "pos",
       caption: "POS Terminal · Apna Softwares · Android, iOS, Windows",
@@ -116,7 +208,53 @@ export const cases: CaseStudy[] = [
         href: "https://apps.apple.com/us/app/yotrip/id6801281542",
       },
     ],
-    storeNote: "iOS live on the App Store. Android is under Google Play review — not live.",
+    storeNote:
+      "iOS live on the App Store. Android is under Google Play review — not live.",
+    visualKind: "product",
+    icon: {
+      src: "/projects/yotrip/icon.jpg",
+      alt: "YoTrip app icon",
+      width: 1024,
+      height: 1024,
+    },
+    screenshots: [
+      {
+        src: "/projects/yotrip/home.jpg",
+        alt: "YoTrip home screen",
+        caption: "Home",
+        ...yotripShot,
+      },
+      {
+        src: "/projects/yotrip/flight.jpg",
+        alt: "YoTrip flight screen",
+        caption: "Flight",
+        ...yotripShot,
+      },
+      {
+        src: "/projects/yotrip/hotel.jpg",
+        alt: "YoTrip hotel screen",
+        caption: "Hotel",
+        ...yotripShot,
+      },
+      {
+        src: "/projects/yotrip/car.jpg",
+        alt: "YoTrip car screen",
+        caption: "Car",
+        ...yotripShot,
+      },
+      {
+        src: "/projects/yotrip/cruise.jpg",
+        alt: "YoTrip cruise screen",
+        caption: "Cruise",
+        ...yotripShot,
+      },
+      {
+        src: "/projects/yotrip/menu.jpg",
+        alt: "YoTrip menu screen",
+        caption: "Menu",
+        ...yotripShot,
+      },
+    ],
     bench: {
       kind: "travel",
       caption:
@@ -169,6 +307,7 @@ export const cases: CaseStudy[] = [
       aside: "FCM",
     },
     outcome: "Independent work. Not live.",
+    visualKind: "abstract",
     bench: {
       kind: "console",
       caption: "Classroom Console · ClassNiti · Independent",
@@ -196,6 +335,7 @@ export const cases: CaseStudy[] = [
     ],
     stack: ["Flutter"],
     outcome: "Certificate of Excellence, SP Sonbhadra.",
+    visualKind: "abstract",
   },
 ];
 

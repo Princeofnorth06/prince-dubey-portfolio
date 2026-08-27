@@ -1,11 +1,8 @@
-import Link from "next/link";
-import { benchCases, caseHref, type BenchKind } from "@/content/cases";
+import Image from "next/image";
+import { TiltCard } from "@/components/work/TiltCard";
+import { benchCases, caseHref } from "@/content/cases";
 import { site } from "@/content/site";
 
-/**
- * HTML bench controls. A future BenchCanvas must mount behind
- * shouldMountBench() in lib/capability.ts and must not be imported here.
- */
 export function ArtifactCaptions() {
   return (
     <section id="bench" className="section pt-0" aria-labelledby="bench-heading">
@@ -14,54 +11,47 @@ export function ArtifactCaptions() {
         <h2 id="bench-heading" className="h2 mt-3">
           {site.bench.heading}
         </h2>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3 md:gap-6">
-          {benchCases.map((study) => (
-            <li key={study.slug}>
-              <Link href={caseHref(study.slug)} className="artifact-card">
-                <div className="artifact-stage" aria-hidden="true">
-                  <ArtifactFigure kind={study.bench.kind} />
-                </div>
-                <span className="artifact-caption">{study.bench.caption}</span>
-              </Link>
-            </li>
-          ))}
+        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {benchCases.map((study) => {
+            const cover = study.screenshots?.[0];
+            return (
+              <li key={study.slug} className="[perspective:900px]">
+                <TiltCard href={caseHref(study.slug)}>
+                  <div className="artifact-stage">
+                    {cover && study.visualKind === "product" ? (
+                      <div className="artifact-shot">
+                        <Image
+                          src={cover.src}
+                          alt=""
+                          width={cover.width}
+                          height={cover.height}
+                          sizes="168px"
+                        />
+                      </div>
+                    ) : (
+                      <div className="abstract-visual min-h-40">
+                        Representation — no public screenshots
+                      </div>
+                    )}
+                  </div>
+                  <span className="artifact-caption flex items-center gap-3">
+                    {study.icon ? (
+                      <Image
+                        src={study.icon.src}
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="rounded-[4px]"
+                      />
+                    ) : null}
+                    {study.bench.caption}
+                  </span>
+                </TiltCard>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
-  );
-}
-
-function ArtifactFigure({ kind }: { kind: BenchKind }) {
-  if (kind === "pos") {
-    return (
-      <div className="figure-pos">
-        <div className="pos-body">
-          <div className="pos-screen" />
-          <div className="pos-lip" />
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "travel") {
-    return (
-      <div className="figure-travel">
-        <div className="travel-folio">
-          <div className="travel-spine" />
-          <div className="travel-leaf">
-            <div className="travel-screen" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="figure-console">
-      <div className="console-display">
-        <div className="console-screen" />
-      </div>
-      <div className="console-plinth" />
-    </div>
   );
 }
