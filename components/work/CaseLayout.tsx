@@ -1,0 +1,158 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import {
+  caseHref,
+  relatedCases,
+  type Architecture,
+  type CaseStudy,
+} from "@/content/cases";
+import { PlatformRow } from "@/components/work/PlatformRow";
+import { StackSplit } from "@/components/work/StackSplit";
+
+export function CaseLayout({ study }: { study: CaseStudy }) {
+  const related = relatedCases(study.slug);
+
+  return (
+    <article className="section pt-12 md:pt-16">
+      <div className="shell">
+        <p className="kicker">Case</p>
+        <h1 className="h1 mt-3">{study.title}</h1>
+        <p className="meta mt-4">
+          {[study.association, study.dates].filter(Boolean).join(" · ")}
+        </p>
+        <PlatformRow platforms={study.platforms} />
+
+        <CaseBlock title="Overview">
+          <p>{study.overview}</p>
+        </CaseBlock>
+
+        {study.problem ? (
+          <CaseBlock title="Problem">
+            <p>{study.problem}</p>
+          </CaseBlock>
+        ) : null}
+
+        <CaseBlock title="Role">
+          <p>{study.role}</p>
+        </CaseBlock>
+
+        <CaseBlock title="Features">
+          <ul className="list-disc space-y-2 pl-5">
+            {study.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </CaseBlock>
+
+        <CaseBlock title="Stack">
+          {study.stackSplit ? (
+            <StackSplit
+              application={study.stackSplit.application}
+              backend={study.stackSplit.backend}
+            />
+          ) : (
+            <ul className="mt-1 flex flex-wrap gap-2">
+              {study.stack.map((item) => (
+                <li key={item} className="chip">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+        </CaseBlock>
+
+        {study.architecture ? (
+          <CaseBlock title="Architecture">
+            <ArchitectureDiagram architecture={study.architecture} />
+          </CaseBlock>
+        ) : null}
+
+        {study.platforms.length > 0 ? (
+          <CaseBlock title="Platforms">
+            <p>{study.platforms.join(", ")}</p>
+          </CaseBlock>
+        ) : null}
+
+        {study.challenges && study.challenges.length > 0 ? (
+          <CaseBlock title="Challenges">
+            <ul className="list-disc space-y-2 pl-5">
+              {study.challenges.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </CaseBlock>
+        ) : null}
+
+        <CaseBlock title="Outcome">
+          <p>{study.outcome}</p>
+          {study.storeNote ? (
+            <p className="mt-3 text-fg-secondary">{study.storeNote}</p>
+          ) : null}
+          {study.closingNote ? (
+            <p className="mt-4 text-fg-secondary">{study.closingNote}</p>
+          ) : null}
+        </CaseBlock>
+
+        <section className="mt-16 border-t border-hairline pt-10">
+          <h2 className="h3">Related</h2>
+          <ul className="mt-6 border-b border-hairline">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={caseHref(item.slug)} className="work-row">
+                  <span className="work-row-title font-medium">{item.title}</span>
+                  <span className="meta">
+                    {[item.association, item.dates].filter(Boolean).join(" · ")}
+                  </span>
+                  <span className="meta text-tungsten">Open</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8">
+            <Link href="/#bench" className="btn btn-secondary">
+              Back to the bench
+            </Link>
+          </p>
+        </section>
+      </div>
+    </article>
+  );
+}
+
+function CaseBlock({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="mt-12 max-w-3xl">
+      <h2 className="h3">{title}</h2>
+      <div className="mt-4 text-fg-secondary">{children}</div>
+    </section>
+  );
+}
+
+function ArchitectureDiagram({ architecture }: { architecture: Architecture }) {
+  return (
+    <div>
+      <p>{architecture.summary}</p>
+      <div className="arch-flow mt-6" role="img" aria-label={architecture.summary}>
+        {architecture.stages.map((stage, index) => (
+          <span key={stage} className="contents">
+            {index > 0 ? (
+              <span className="arch-join" aria-hidden="true">
+                ↔
+              </span>
+            ) : null}
+            <span className="arch-node">{stage}</span>
+          </span>
+        ))}
+      </div>
+      {architecture.aside ? (
+        <p className="arch-aside">Aside: {architecture.aside}</p>
+      ) : null}
+    </div>
+  );
+}
