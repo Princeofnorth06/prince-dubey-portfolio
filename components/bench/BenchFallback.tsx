@@ -3,14 +3,14 @@ import Image from "next/image";
 export function BenchFallback() {
   return (
     <div className="fallback-phones" aria-hidden="true">
-      <div className="fallback-phone">
+      <div className="fallback-mockup">
         <Image
-          src="/projects/billbook/screen-01.png"
+          src="/projects/billbook/official-landing.jpg"
           alt=""
-          width={1242}
-          height={2208}
+          width={1200}
+          height={630}
           priority
-          sizes="180px"
+          sizes="(max-width: 768px) 70vw, 420px"
         />
       </div>
       <div className="fallback-mark">
@@ -20,6 +20,7 @@ export function BenchFallback() {
           width={1024}
           height={1024}
           sizes="72px"
+          unoptimized
         />
       </div>
       <div className="fallback-phone">

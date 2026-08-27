@@ -20,6 +20,7 @@ export function Portrait({ size }: { size: PortraitSize }) {
       className={option.className}
       sizes={option.sizes}
       priority={option.priority}
+      unoptimized
     />
   );
 }

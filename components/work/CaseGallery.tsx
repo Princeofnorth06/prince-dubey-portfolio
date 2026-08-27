@@ -52,6 +52,7 @@ export function CaseGallery({ study }: { study: CaseStudy }) {
               height={study.icon.height}
               sizes="160px"
               className="brand-mark-tile"
+              unoptimized={study.slug === "classniti"}
             />
             <figcaption>Official app icon — not a product screenshot</figcaption>
           </figure>

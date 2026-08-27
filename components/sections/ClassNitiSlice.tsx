@@ -18,6 +18,7 @@ export function ClassNitiSlice() {
               width={56}
               height={56}
               className="rounded-[12px]"
+              unoptimized
             />
           ) : null}
           <div>
@@ -25,6 +26,7 @@ export function ClassNitiSlice() {
             <h2 id="classniti-heading" className="h2 mt-3">
               {slice.title}
             </h2>
+            <p className="meta mt-2">{slice.status}</p>
           </div>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">

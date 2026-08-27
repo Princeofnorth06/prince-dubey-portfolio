@@ -14,7 +14,12 @@ export function ArtifactCaptions() {
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {benchCases.map((study) => {
             const cover =
-              study.visualKind === "product" ? study.screenshots?.[0] : undefined;
+              study.visualKind === "product"
+                ? study.cover ?? study.screenshots?.[0]
+                : undefined;
+            const coverIsWide = cover
+              ? cover.width / cover.height >= 1.2
+              : false;
             return (
               <li key={study.slug} className="[perspective:900px]">
                 <TiltCard href={caseHref(study.slug)}>
@@ -26,7 +31,11 @@ export function ArtifactCaptions() {
                     }
                   >
                     {cover ? (
-                      <div className="artifact-shot">
+                      <div
+                        className={
+                          coverIsWide ? "artifact-shot artifact-shot-wide" : "artifact-shot"
+                        }
+                      >
                         <Image
                           src={cover.src}
                           alt=""
@@ -52,10 +61,12 @@ export function ArtifactCaptions() {
                           width={28}
                           height={28}
                           className="rounded-[8px]"
+                          unoptimized={study.slug === "classniti"}
                         />
                       ) : null}
-                      {study.bench.caption}
+                      <span className="artifact-card-title">{study.title}</span>
                     </span>
+                    <span>{study.bench.caption}</span>
                     {study.visualKind === "abstract" ? (
                       <span>Representation — no public screenshots</span>
                     ) : null}
@@ -81,6 +92,7 @@ function ClassroomConsole({ mark }: { mark: string }) {
             width={72}
             height={72}
             className="console-mark"
+            unoptimized
           />
         </div>
       </div>

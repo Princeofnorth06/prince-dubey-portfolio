@@ -43,6 +43,7 @@ export function SelectedWorkList() {
                         width={32}
                         height={32}
                         className="rounded-[6px]"
+                        unoptimized={study.slug === "classniti"}
                       />
                     ) : null}
                     {study.selectedLabel}
@@ -68,6 +69,7 @@ export function SelectedWorkList() {
                         width={32}
                         height={32}
                         className="rounded-[6px]"
+                        unoptimized={study.slug === "classniti"}
                       />
                     ) : null}
                     {study.selectedLabel}

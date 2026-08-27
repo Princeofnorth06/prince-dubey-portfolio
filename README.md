@@ -45,3 +45,15 @@ The homepage workstation uses Three.js / React Three Fiber behind `shouldMountBe
 - Contact is mailto, phone, LinkedIn, and GitHub — no form.
 - ClassNiti, Election Logistics, and Apna Driver have no public product screenshots; case visuals are labeled representations. ClassNiti uses official app icons (`icon-dark.png` on charcoal, `icon-light.png` on light) — those are brand marks, not UI screenshots. No ClassNiti store links.
 - Apna Driver is a quiet line under Apna experience only.
+
+## Deployment
+
+Production deploys from GitHub branch main via Vercel Git integration. Other branches and pull requests get preview deployments.
+
+Future updates:
+
+    git add .
+    git commit -m description
+    git push
+
+

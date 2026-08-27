@@ -32,11 +32,12 @@ export function CaseLayout({ study }: { study: CaseStudy }) {
               width={56}
               height={56}
               className="rounded-[10px]"
+              unoptimized={study.slug === "classniti"}
             />
           ) : null}
           <div>
             <p className={study.slug === "classniti" ? "kicker classniti-kicker" : "kicker"}>
-              Case
+              {study.slug === "classniti" ? "Independent" : "Case"}
             </p>
             <h1 className="h1 mt-3">{study.title}</h1>
           </div>

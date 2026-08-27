@@ -57,6 +57,7 @@ export type CaseStudy = {
   relatedLinks?: RelatedLink[];
   icon?: CaseImage;
   iconLight?: CaseImage;
+  cover?: CaseImage;
   screenshots?: CaseImage[];
   visualKind?: VisualKind;
   bench?: {
@@ -127,6 +128,13 @@ export const cases: CaseStudy[] = [
     closingNote:
       "Also worked on Apna Driver — authentication, delivery tracking, task assignment, route management, and push notifications (Flutter, Firebase, REST).",
     visualKind: "product",
+    cover: {
+      src: "/projects/billbook/official-landing.jpg",
+      alt: "Apna BillBook dashboard, invoice settings, and POS across devices",
+      width: 1200,
+      height: 630,
+      group: "landing" as const,
+    },
     icon: {
       src: "/projects/billbook/icon.jpg",
       alt: "Apna BillBook app icon",
@@ -326,7 +334,7 @@ export const cases: CaseStudy[] = [
     bench: {
       kind: "travel",
       caption:
-        "Travel Booking · YoTrip · Android, iOS · iOS live on the App Store",
+        "YoTrip · iOS on the App Store · Android under review",
     },
   },
   {
@@ -336,7 +344,7 @@ export const cases: CaseStudy[] = [
     association: "Independent",
     platforms: [],
     overview:
-      "Independent classroom product: role-based auth, dashboards, attendance, fees, timetable, notifications, and desktop–mobile sync. Not live.",
+      "Independent classroom product: role-based auth, dashboards, attendance, fees, timetable, notifications, and desktop–mobile sync. Not publicly deployed.",
     role: "Independent — Flutter application and Node.js backend",
     features: [
       "Role-based authentication",
@@ -374,7 +382,9 @@ export const cases: CaseStudy[] = [
       ],
       aside: "FCM",
     },
-    outcome: "Independent work. Not live.",
+    outcome: "Independent work. Not publicly deployed.",
+    storeNote:
+      "Not publicly deployed. No App Store, Play Store, or public website.",
     visualKind: "abstract",
     icon: {
       src: "/projects/classniti/icon-dark.png",
@@ -390,7 +400,7 @@ export const cases: CaseStudy[] = [
     },
     bench: {
       kind: "console",
-      caption: "Classroom Console · ClassNiti · Independent",
+      caption: "ClassNiti · Independent · not publicly deployed",
     },
   },
   {

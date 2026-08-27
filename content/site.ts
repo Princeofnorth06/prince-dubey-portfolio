@@ -56,6 +56,12 @@ export const site = {
     width: 1024,
     height: 1536,
   },
+  desk: {
+    src: "/prince/desk.png",
+    alt: "Prince Dubey at a desk coding on a laptop",
+    width: 1402,
+    height: 1122,
+  },
   /**
    * Public site origin. Empty until a domain is configured.
    * Do not invent a hostname for metadata, sitemap, or Open Graph.
@@ -76,10 +82,11 @@ export const site = {
   },
   bench: {
     kicker: "ON THE BENCH",
-    heading: "Three shipped artifacts.",
+    heading: "Three products on the bench.",
   },
   classnitiSlice: {
     kicker: "INDEPENDENT",
+    status: "Independent project. Not publicly deployed.",
     title: "ClassNiti",
     applicationLabel: "Flutter",
     backendLabel: "Node",

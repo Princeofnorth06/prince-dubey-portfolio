@@ -51,10 +51,10 @@ export function SiteNav() {
       <div className="relative z-50 shell flex items-center justify-between gap-4 py-2">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2.5 font-display text-[1.125rem] font-medium tracking-[-0.02em] text-fg md:text-[1.25rem]"
+          className="inline-flex min-h-11 min-w-0 items-center gap-2.5 font-display text-[1.125rem] font-medium tracking-[-0.02em] text-fg md:text-[1.25rem]"
         >
           <Portrait size="nav" />
-          {site.name}
+          <span className="truncate">{site.name}</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
@@ -70,7 +70,7 @@ export function SiteNav() {
         <button
           ref={buttonRef}
           type="button"
-          className="btn btn-secondary md:hidden min-w-11 px-3"
+          className="menu-toggle btn btn-secondary min-w-11 shrink-0 px-3 md:!hidden"
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={open ? "Close menu" : "Open menu"}
