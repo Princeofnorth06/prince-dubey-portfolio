@@ -56,6 +56,7 @@ export type CaseStudy = {
   closingNote?: string;
   relatedLinks?: RelatedLink[];
   icon?: CaseImage;
+  iconLight?: CaseImage;
   screenshots?: CaseImage[];
   visualKind?: VisualKind;
   bench?: {
@@ -375,6 +376,18 @@ export const cases: CaseStudy[] = [
     },
     outcome: "Independent work. Not live.",
     visualKind: "abstract",
+    icon: {
+      src: "/projects/classniti/icon-dark.png",
+      alt: "ClassNiti app icon",
+      width: 1024,
+      height: 1024,
+    },
+    iconLight: {
+      src: "/projects/classniti/icon-light.png",
+      alt: "ClassNiti app icon on white",
+      width: 1024,
+      height: 1024,
+    },
     bench: {
       kind: "console",
       caption: "Classroom Console · ClassNiti · Independent",

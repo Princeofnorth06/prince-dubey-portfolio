@@ -13,6 +13,15 @@ export function BenchFallback() {
           sizes="180px"
         />
       </div>
+      <div className="fallback-mark">
+        <Image
+          src="/projects/classniti/icon-dark.png"
+          alt=""
+          width={1024}
+          height={1024}
+          sizes="72px"
+        />
+      </div>
       <div className="fallback-phone">
         <Image
           src="/projects/yotrip/home.jpg"

@@ -1,17 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
-import { caseHref } from "@/content/cases";
+import { caseHref, getCase } from "@/content/cases";
 import { site } from "@/content/site";
 
 export function ClassNitiSlice() {
   const slice = site.classnitiSlice;
+  const study = getCase("classniti");
 
   return (
-    <section className="section" aria-labelledby="classniti-heading">
+    <section className="section classniti-slice" aria-labelledby="classniti-heading">
       <div className="shell">
-        <p className="kicker">{slice.kicker}</p>
-        <h2 id="classniti-heading" className="h2 mt-3">
-          {slice.title}
-        </h2>
+        <div className="flex flex-wrap items-center gap-4">
+          {study?.icon ? (
+            <Image
+              src={study.icon.src}
+              alt={study.icon.alt}
+              width={56}
+              height={56}
+              className="rounded-[12px]"
+            />
+          ) : null}
+          <div>
+            <p className="kicker classniti-kicker">{slice.kicker}</p>
+            <h2 id="classniti-heading" className="h2 mt-3">
+              {slice.title}
+            </h2>
+          </div>
+        </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
           <div className="rounded-card border border-hairline bg-surface p-6">
             <p className="kicker">{slice.applicationLabel}</p>

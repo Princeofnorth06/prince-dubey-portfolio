@@ -64,6 +64,25 @@ function Monitor() {
   );
 }
 
+function BrandToken() {
+  const texture = useScreenTexture("/projects/classniti/icon-dark.png");
+
+  return (
+    <Float speed={1.05} rotationIntensity={0.22} floatIntensity={0.28}>
+      <group position={[0.02, 0.28, 0.72]} rotation={[-0.35, 0.18, 0.08]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.38, 0.38, 0.045]} />
+          <meshStandardMaterial color="#0a0a0c" metalness={0.2} roughness={0.5} />
+        </mesh>
+        <mesh position={[0, 0, 0.026]}>
+          <planeGeometry args={[0.34, 0.34]} />
+          <meshBasicMaterial map={texture} toneMapped={false} />
+        </mesh>
+      </group>
+    </Float>
+  );
+}
+
 function Scene() {
   return (
     <>
@@ -77,6 +96,7 @@ function Scene() {
       <directionalLight position={[-2.2, 1.1, -0.4]} intensity={0.5} color="#26d0ce" />
       <directionalLight position={[0.4, 1.8, 2.4]} intensity={0.28} color="#e8a54b" />
       <Monitor />
+      <BrandToken />
       <Phone
         url="/projects/billbook/screen-01.png"
         position={[-1.05, -0.08, 0.28]}

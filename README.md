@@ -1,6 +1,6 @@
 # Prince Dubey — Portfolio
 
-Personal site for Prince Dubey, Flutter Developer & Full-Stack Mobile Developer. Cinematic near-black studio. Official BillBook and YoTrip assets live under `public/projects/`.
+Personal site for Prince Dubey, Flutter Developer & Full-Stack Mobile Developer. Cinematic near-black studio. Official BillBook, YoTrip, and ClassNiti assets live under `public/projects/`.
 
 Content is typed in `content/site.ts` and `content/cases.ts`. Optional fields are omitted from the UI when empty. `siteUrl` is an empty placeholder — do not invent a domain.
 
@@ -43,5 +43,5 @@ The homepage workstation uses Three.js / React Three Fiber behind `shouldMountBe
 
 - Resume is omitted (`resumeUrl` unset).
 - Contact is mailto, phone, LinkedIn, and GitHub — no form.
-- ClassNiti, Election Logistics, and Apna Driver have no public product screenshots; case visuals are labeled representations.
+- ClassNiti, Election Logistics, and Apna Driver have no public product screenshots; case visuals are labeled representations. ClassNiti uses official app icons (`icon-dark.png` on charcoal, `icon-light.png` on light) — those are brand marks, not UI screenshots. No ClassNiti store links.
 - Apna Driver is a quiet line under Apna experience only.

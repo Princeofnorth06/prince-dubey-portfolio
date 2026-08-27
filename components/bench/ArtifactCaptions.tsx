@@ -13,12 +13,19 @@ export function ArtifactCaptions() {
         </h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {benchCases.map((study) => {
-            const cover = study.screenshots?.[0];
+            const cover =
+              study.visualKind === "product" ? study.screenshots?.[0] : undefined;
             return (
               <li key={study.slug} className="[perspective:900px]">
                 <TiltCard href={caseHref(study.slug)}>
-                  <div className="artifact-stage">
-                    {cover && study.visualKind === "product" ? (
+                  <div
+                    className={
+                      study.slug === "classniti"
+                        ? "artifact-stage artifact-stage-classniti"
+                        : "artifact-stage"
+                    }
+                  >
+                    {cover ? (
                       <div className="artifact-shot">
                         <Image
                           src={cover.src}
@@ -28,23 +35,30 @@ export function ArtifactCaptions() {
                           sizes="168px"
                         />
                       </div>
+                    ) : study.slug === "classniti" && study.icon ? (
+                      <ClassroomConsole mark={study.icon.src} />
                     ) : (
                       <div className="abstract-visual min-h-40">
                         Representation — no public screenshots
                       </div>
                     )}
                   </div>
-                  <span className="artifact-caption flex items-center gap-3">
-                    {study.icon ? (
-                      <Image
-                        src={study.icon.src}
-                        alt=""
-                        width={28}
-                        height={28}
-                        className="rounded-[4px]"
-                      />
+                  <span className="artifact-caption flex flex-col items-start gap-1">
+                    <span className="flex items-center gap-3">
+                      {study.icon ? (
+                        <Image
+                          src={study.icon.src}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="rounded-[8px]"
+                        />
+                      ) : null}
+                      {study.bench.caption}
+                    </span>
+                    {study.visualKind === "abstract" ? (
+                      <span>Representation — no public screenshots</span>
                     ) : null}
-                    {study.bench.caption}
                   </span>
                 </TiltCard>
               </li>
@@ -53,5 +67,24 @@ export function ArtifactCaptions() {
         </ul>
       </div>
     </section>
+  );
+}
+
+function ClassroomConsole({ mark }: { mark: string }) {
+  return (
+    <div className="figure-console">
+      <div className="console-display">
+        <div className="console-screen">
+          <Image
+            src={mark}
+            alt=""
+            width={72}
+            height={72}
+            className="console-mark"
+          />
+        </div>
+      </div>
+      <div className="console-plinth" />
+    </div>
   );
 }

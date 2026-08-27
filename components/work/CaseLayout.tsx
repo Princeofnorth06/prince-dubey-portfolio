@@ -16,7 +16,13 @@ export function CaseLayout({ study }: { study: CaseStudy }) {
   const related = relatedCases(study.slug);
 
   return (
-    <article className="section pt-12 md:pt-16">
+    <article
+      className={
+        study.slug === "classniti"
+          ? "section pt-12 md:pt-16 case-classniti"
+          : "section pt-12 md:pt-16"
+      }
+    >
       <div className="shell">
         <div className="flex flex-wrap items-center gap-4">
           {study.icon ? (
@@ -29,7 +35,9 @@ export function CaseLayout({ study }: { study: CaseStudy }) {
             />
           ) : null}
           <div>
-            <p className="kicker">Case</p>
+            <p className={study.slug === "classniti" ? "kicker classniti-kicker" : "kicker"}>
+              Case
+            </p>
             <h1 className="h1 mt-3">{study.title}</h1>
           </div>
         </div>

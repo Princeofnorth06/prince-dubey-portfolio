@@ -42,12 +42,31 @@ function ShotGrid({ shots }: { shots: CaseImage[] }) {
 export function CaseGallery({ study }: { study: CaseStudy }) {
   if (study.visualKind === "abstract") {
     return (
-      <div
-        className="abstract-visual"
-        role="img"
-        aria-label="Representation — no public screenshots"
-      >
-        Representation — no public screenshots
+      <div className="abstract-stack">
+        {study.icon ? (
+          <figure className="brand-mark-figure">
+            <Image
+              src={study.icon.src}
+              alt={study.icon.alt}
+              width={study.icon.width}
+              height={study.icon.height}
+              sizes="160px"
+              className="brand-mark-tile"
+            />
+            <figcaption>Official app icon — not a product screenshot</figcaption>
+          </figure>
+        ) : null}
+        <div
+          className={
+            study.slug === "classniti"
+              ? "abstract-visual abstract-visual-classniti"
+              : "abstract-visual"
+          }
+          role="img"
+          aria-label="Representation — no public screenshots"
+        >
+          Representation — no public screenshots
+        </div>
       </div>
     );
   }
