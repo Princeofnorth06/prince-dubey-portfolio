@@ -8,6 +8,7 @@ import {
 } from "@/content/cases";
 import { PlatformRow } from "@/components/work/PlatformRow";
 import { StackSplit } from "@/components/work/StackSplit";
+import { StoreLink, StoreLinkList } from "@/components/work/StoreLink";
 
 export function CaseLayout({ study }: { study: CaseStudy }) {
   const related = relatedCases(study.slug);
@@ -91,7 +92,25 @@ export function CaseLayout({ study }: { study: CaseStudy }) {
           {study.closingNote ? (
             <p className="mt-4 text-fg-secondary">{study.closingNote}</p>
           ) : null}
+          {study.storeLinks?.length === 1 ? (
+            <p className="mt-6">
+              <StoreLink
+                href={study.storeLinks[0].href}
+                label={study.storeLinks[0].label}
+                className="btn btn-primary"
+              />
+            </p>
+          ) : null}
         </CaseBlock>
+
+        {study.storeLinks && study.storeLinks.length > 1 ? (
+          <CaseBlock title="Available on">
+            <StoreLinkList
+              links={study.storeLinks}
+              className="mt-1 flex flex-wrap gap-3"
+            />
+          </CaseBlock>
+        ) : null}
 
         <section className="mt-16 border-t border-hairline pt-10">
           <h2 className="h3">Related</h2>

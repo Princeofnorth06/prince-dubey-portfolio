@@ -11,6 +11,11 @@ export type Architecture = {
 
 export type BenchKind = "pos" | "travel" | "console";
 
+export type StoreLinkItem = {
+  label: string;
+  href: string;
+};
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -27,6 +32,7 @@ export type CaseStudy = {
   architecture?: Architecture;
   challenges?: string[];
   outcome: string;
+  storeLinks?: StoreLinkItem[];
   storeNote?: string;
   closingNote?: string;
   bench?: {
@@ -64,6 +70,20 @@ export const cases: CaseStudy[] = [
     stack: ["Flutter", "GetX", "SQLite", "Drift", "Firebase"],
     outcome:
       "Production releases on Android, iOS, and Windows. Offline-first operation with zero data loss on connectivity drops.",
+    storeLinks: [
+      {
+        label: "Android",
+        href: "https://play.google.com/store/apps/details?id=app.apnabillbook.com",
+      },
+      {
+        label: "iOS",
+        href: "https://apps.apple.com/in/app/apna-billbook-billing-pos-app/id6480403753",
+      },
+      {
+        label: "Windows",
+        href: "https://apps.microsoft.com/detail/9nzxs0rz8g43",
+      },
+    ],
     closingNote:
       "Also worked on Apna Driver — authentication, delivery tracking, task assignment, route management, and push notifications (Flutter, Firebase, REST).",
     bench: {
@@ -90,6 +110,12 @@ export const cases: CaseStudy[] = [
     stack: ["Flutter", "GetX", "Provider"],
     outcome:
       "iOS is live on the App Store. Android is under Google Play review. Recent work.",
+    storeLinks: [
+      {
+        label: "Available on the App Store",
+        href: "https://apps.apple.com/us/app/yotrip/id6801281542",
+      },
+    ],
     storeNote: "iOS live on the App Store. Android is under Google Play review — not live.",
     bench: {
       kind: "travel",

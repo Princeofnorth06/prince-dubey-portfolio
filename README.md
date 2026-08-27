@@ -35,7 +35,7 @@ That runs `tsc --noEmit`.
 - `/work/classniti`
 - `/work/election-logistics`
 
-YoTrip iOS is live on the App Store; Android is under Google Play review. There is no App Store URL in this repo, so no store button is rendered.
+Store links live in `storeLinks` on each case in `content/cases.ts`. Apna BillBook is live on Android (Google Play), iOS (App Store), and Windows (Microsoft Store). YoTrip iOS is live on the App Store; Android is under Google Play review and has no Play URL. The YoTrip control is labeled “Available on the App Store”.
 
 ## Notes
 

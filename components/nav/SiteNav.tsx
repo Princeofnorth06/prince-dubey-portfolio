@@ -35,7 +35,7 @@ export function SiteNav() {
       <div className="shell flex items-center justify-between gap-4 py-2">
         <Link
           href="/"
-          className="font-display text-[1.125rem] font-medium tracking-[-0.02em] text-fg md:text-[1.25rem]"
+          className="inline-flex min-h-11 items-center font-display text-[1.125rem] font-medium tracking-[-0.02em] text-fg md:text-[1.25rem]"
         >
           {site.name}
         </Link>
@@ -56,6 +56,7 @@ export function SiteNav() {
           className="btn btn-secondary md:hidden min-w-11 px-3"
           aria-expanded={open}
           aria-controls={panelId}
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? "Close" : "Menu"}

@@ -16,16 +16,19 @@ export function Contact() {
             Email {site.email}
           </a>
         </p>
-        <ul className="mt-8 space-y-3 text-fg-secondary">
+        <ul className="mt-8 space-y-1 text-fg-secondary">
           <li>
-            <a href={site.phone.href} className="hover:text-tungsten-hover">
+            <a
+              href={site.phone.href}
+              className="inline-flex min-h-11 items-center hover:text-tungsten-hover"
+            >
               {site.phone.display}
             </a>
           </li>
           <li>
             <a
               href={site.linkedin}
-              className="hover:text-tungsten-hover"
+              className="inline-flex min-h-11 items-center hover:text-tungsten-hover"
               target="_blank"
               rel="noreferrer"
             >
@@ -35,14 +38,14 @@ export function Contact() {
           <li>
             <a
               href={site.github}
-              className="hover:text-tungsten-hover"
+              className="inline-flex min-h-11 items-center hover:text-tungsten-hover"
               target="_blank"
               rel="noreferrer"
             >
               GitHub
             </a>
           </li>
-          <li>{site.location.label}</li>
+          <li className="flex min-h-11 items-center">{site.location.label}</li>
         </ul>
       </div>
     </section>

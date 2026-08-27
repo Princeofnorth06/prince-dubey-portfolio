@@ -25,7 +25,7 @@ export function ExperienceList() {
                 ))}
               </ul>
               {item.quietLine ? (
-                <p className="mt-4 max-w-3xl text-sm text-fg-muted">
+                <p className="mt-4 max-w-3xl text-sm text-fg-secondary">
                   {item.quietLine}
                 </p>
               ) : null}

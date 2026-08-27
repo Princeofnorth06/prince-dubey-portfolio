@@ -58,6 +58,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--color-canvas);
+  overflow-x: clip;
 }
 
 body {
@@ -80,10 +81,10 @@ body {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: var(--page-margin);
   top: 0.5rem;
-  z-index: 100;
+  z-index: 200;
   transform: translateY(-150%);
   background: var(--color-tungsten);
   color: var(--color-canvas);
@@ -95,7 +96,8 @@ body {
   align-items: center;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   transform: translateY(0);
 }
 
@@ -123,7 +125,8 @@ body {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-fg-muted);
+  color: var(--color-fg-secondary);
+  overflow-wrap: anywhere;
 }
 
 .display {
@@ -140,6 +143,7 @@ body {
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .h2 {
@@ -180,6 +184,9 @@ body {
   font-weight: 500;
   font-size: 0.9375rem;
   text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
   transition:
     background-color 120ms ease,
     border-color 120ms ease,
@@ -228,7 +235,7 @@ body {
 
 .chip-quiet {
   background: transparent;
-  color: var(--color-fg-muted);
+  color: var(--color-fg-secondary);
 }
 
 .artifact-card {
@@ -257,9 +264,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 220px;
-  padding: 1.75rem 1.25rem 1.25rem;
+  min-height: 11.5rem;
+  padding: 1.25rem 1rem 1rem;
   background: var(--color-canvas);
+}
+
+@media (min-width: 768px) {
+  .artifact-stage {
+    min-height: 220px;
+    padding: 1.75rem 1.25rem 1.25rem;
+  }
 }
 
 .artifact-caption {
@@ -275,6 +289,7 @@ body {
 .figure-travel,
 .figure-console {
   position: relative;
+  max-width: 100%;
 }
 
 .figure-pos {
@@ -402,7 +417,13 @@ body {
   text-decoration: none;
   color: inherit;
   min-height: 44px;
+  min-width: 0;
   align-items: baseline;
+}
+
+.work-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 768px) {
