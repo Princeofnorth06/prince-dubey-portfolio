@@ -33,13 +33,15 @@ npm run typecheck
 - `/work/classniti`
 - `/work/election-logistics`
 
-Store links live in `storeLinks` on each case. Apna BillBook: Google Play, App Store, Microsoft Store, and https://www.apnabillbook.com. YoTrip iOS App Store control is labeled “Available on the App Store”; Android is under Google Play review with no Play URL.
+Store links live in `storeLinks` on each case. Apna BillBook: Google Play, App Store, Microsoft Store, and https://www.apnabillbook.com. YoTrip iOS App Store control is labeled “Available on the App Store”; Android is under Google Play review with no Play URL. `https://yotrip.com` is linked as the official site, not a store.
 
-The homepage workstation uses Three.js / React Three Fiber behind `shouldMountBench()` in `lib/capability.ts`.
+Todo and Quiz GitHub repos are listed as other public Flutter repositories with stock READMEs — not case studies. Election Logistics may link `https://github.com/Princeofnorth06/police` as a public Flutter repo named police (stock README, not a store listing).
+
+The homepage workstation uses Three.js / React Three Fiber behind `shouldMountBench()` in `lib/capability.ts`. The monitor uses an official Microsoft Store BillBook screenshot.
 
 ## Notes
 
 - Resume is omitted (`resumeUrl` unset).
 - Contact is mailto, phone, LinkedIn, and GitHub — no form.
-- ClassNiti and Election Logistics have no public screenshots; visuals are labeled representations.
+- ClassNiti, Election Logistics, and Apna Driver have no public product screenshots; case visuals are labeled representations.
 - Apna Driver is a quiet line under Apna experience only.

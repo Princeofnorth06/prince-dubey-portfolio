@@ -40,7 +40,7 @@ function Phone({
 }
 
 function Monitor() {
-  const texture = useScreenTexture("/projects/billbook/official-landing.jpg");
+  const texture = useScreenTexture("/projects/billbook/windows-01.jpg");
 
   return (
     <group position={[0, 0.42, -1.15]}>

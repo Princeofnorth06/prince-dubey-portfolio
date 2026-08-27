@@ -7,6 +7,7 @@ import { Education } from "@/components/sections/Education";
 import { ExperienceList } from "@/components/sections/ExperienceList";
 import { Skills } from "@/components/sections/Skills";
 import { SelectedWorkList } from "@/components/work/SelectedWorkList";
+import { OtherGithub } from "@/components/sections/OtherGithub";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <HeroIdentity />
       <ArtifactCaptions />
       <SelectedWorkList />
+      <OtherGithub />
       <ClassNitiSlice />
       <ExperienceList />
       <Skills />

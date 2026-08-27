@@ -18,12 +18,15 @@ export type StoreLinkItem = {
   href: string;
 };
 
+export type CaseImageGroup = "iphone" | "play" | "windows" | "landing";
+
 export type CaseImage = {
   src: string;
   alt: string;
   width: number;
   height: number;
   caption?: string;
+  group?: CaseImageGroup;
 };
 
 export type RelatedLink = {
@@ -61,7 +64,9 @@ export type CaseStudy = {
   };
 };
 
-const phoneShot = { width: 1242, height: 2208 };
+const phoneShot = { width: 1242, height: 2208, group: "iphone" as const };
+const playShot = { width: 333, height: 592, group: "play" as const };
+const windowsShot = { width: 1920, height: 1020, group: "windows" as const };
 const yotripShot = { width: 1020, height: 2208 };
 
 export const cases: CaseStudy[] = [
@@ -159,16 +164,64 @@ export const cases: CaseStudy[] = [
         ...phoneShot,
       },
       {
-        src: "/projects/billbook/play-promo-01.png",
-        alt: "Apna BillBook official Play Store graphic",
-        width: 333,
-        height: 592,
+        src: "/projects/billbook/screen-07.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
       },
       {
-        src: "/projects/billbook/play-promo-02.png",
-        alt: "Apna BillBook official Play Store graphic",
-        width: 333,
-        height: 592,
+        src: "/projects/billbook/screen-08.png",
+        alt: "Apna BillBook official App Store screenshot",
+        ...phoneShot,
+      },
+      {
+        src: "/projects/billbook/play-00.webp",
+        alt: "Apna BillBook official Play Store screenshot",
+        ...playShot,
+      },
+      {
+        src: "/projects/billbook/play-01.webp",
+        alt: "Apna BillBook official Play Store screenshot",
+        ...playShot,
+      },
+      {
+        src: "/projects/billbook/play-02.webp",
+        alt: "Apna BillBook official Play Store screenshot",
+        ...playShot,
+      },
+      {
+        src: "/projects/billbook/play-03.webp",
+        alt: "Apna BillBook official Play Store screenshot",
+        ...playShot,
+      },
+      {
+        src: "/projects/billbook/play-04.webp",
+        alt: "Apna BillBook official Play Store screenshot",
+        ...playShot,
+      },
+      {
+        src: "/projects/billbook/play-05.webp",
+        alt: "Apna BillBook official Play Store screenshot",
+        ...playShot,
+      },
+      {
+        src: "/projects/billbook/play-06.webp",
+        alt: "Apna BillBook official Play Store screenshot",
+        ...playShot,
+      },
+      {
+        src: "/projects/billbook/windows-01.jpg",
+        alt: "Apna BillBook official Microsoft Store screenshot",
+        ...windowsShot,
+      },
+      {
+        src: "/projects/billbook/windows-02.jpg",
+        alt: "Apna BillBook official Microsoft Store screenshot",
+        ...windowsShot,
+      },
+      {
+        src: "/projects/billbook/windows-03.jpg",
+        alt: "Apna BillBook official Microsoft Store screenshot",
+        ...windowsShot,
       },
       {
         src: "/projects/billbook/official-landing.jpg",
@@ -176,6 +229,7 @@ export const cases: CaseStudy[] = [
         width: 1200,
         height: 630,
         caption: "Official landing",
+        group: "landing",
       },
     ],
     bench: {
@@ -210,6 +264,13 @@ export const cases: CaseStudy[] = [
     ],
     storeNote:
       "iOS live on the App Store. Android is under Google Play review — not live.",
+    relatedLinks: [
+      {
+        label: "yotrip.com",
+        href: "https://yotrip.com",
+        note: "Official site — not a store listing.",
+      },
+    ],
     visualKind: "product",
     icon: {
       src: "/projects/yotrip/icon.jpg",
@@ -252,6 +313,12 @@ export const cases: CaseStudy[] = [
         src: "/projects/yotrip/menu.jpg",
         alt: "YoTrip menu screen",
         caption: "Menu",
+        ...yotripShot,
+      },
+      {
+        src: "/projects/yotrip/tour.jpg",
+        alt: "YoTrip tour screen",
+        caption: "Tour",
         ...yotripShot,
       },
     ],
@@ -335,6 +402,13 @@ export const cases: CaseStudy[] = [
     ],
     stack: ["Flutter"],
     outcome: "Certificate of Excellence, SP Sonbhadra.",
+    relatedLinks: [
+      {
+        label: "police",
+        href: "https://github.com/Princeofnorth06/police",
+        note: "Public Flutter repository named police. Stock README — not a store listing, and not product screenshots.",
+      },
+    ],
     visualKind: "abstract",
   },
 ];

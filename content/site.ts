@@ -188,4 +188,23 @@ export const education: EducationItem = {
   detail: "CGPA 8.0/10",
 };
 
+export type RelatedLink = {
+  label: string;
+  href: string;
+  note?: string;
+};
+
+export const otherGithub: RelatedLink[] = [
+  {
+    label: "todo_getx",
+    href: "https://github.com/Princeofnorth06/todo_getx",
+    note: "Public Flutter repository. Stock README — not a shipped case study.",
+  },
+  {
+    label: "QuizApp",
+    href: "https://github.com/Princeofnorth06/QuizApp",
+    note: "Public Flutter repository. Stock README — not a shipped case study.",
+  },
+];
+
 export const mailto = `mailto:${site.email}`;
