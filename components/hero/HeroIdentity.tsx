@@ -1,4 +1,5 @@
 import { HeroBench } from "@/components/bench/HeroBench";
+import { Portrait } from "@/components/identity/Portrait";
 import { site } from "@/content/site";
 
 export function HeroIdentity() {
@@ -7,9 +8,12 @@ export function HeroIdentity() {
       <div className="shell-wide hero-grid">
         <div>
           <p className="kicker">{site.hero.kicker}</p>
-          <h1 id="identity-name" className="h1 mt-4 max-w-[18ch]">
-            {site.name}
-          </h1>
+          <div className="mt-4 flex items-start gap-4">
+            <Portrait size="hero" />
+            <h1 id="identity-name" className="h1 max-w-[18ch]">
+              {site.name}
+            </h1>
+          </div>
           <p className="lede mt-6 text-pretty">{site.hero.sentence}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {site.hero.chips.map((chip) => (

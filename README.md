@@ -1,6 +1,6 @@
 # Prince Dubey — Portfolio
 
-Personal site for Prince Dubey, Flutter Developer & Full-Stack Mobile Developer. Cinematic near-black studio. Official BillBook, YoTrip, and ClassNiti assets live under `public/projects/`.
+Personal site for Prince Dubey, Flutter Developer & Full-Stack Mobile Developer. Cinematic near-black studio. Official BillBook, YoTrip, and ClassNiti assets live under `public/projects/`. Portrait at `public/prince/portrait.jpg`.
 
 Content is typed in `content/site.ts` and `content/cases.ts`. Optional fields are omitted from the UI when empty. `siteUrl` is an empty placeholder — do not invent a domain.
 

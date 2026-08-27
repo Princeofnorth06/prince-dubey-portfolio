@@ -50,6 +50,12 @@ export const site = {
   email: "princedubey80066@gmail.com",
   linkedin: "https://linkedin.com/in/prince-dubey-784a28229",
   github: "https://github.com/Princeofnorth06",
+  portrait: {
+    src: "/prince/portrait.jpg",
+    alt: "Prince Dubey",
+    width: 1024,
+    height: 1536,
+  },
   /**
    * Public site origin. Empty until a domain is configured.
    * Do not invent a hostname for metadata, sitemap, or Open Graph.

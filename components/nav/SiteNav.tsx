@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { Portrait } from "@/components/identity/Portrait";
 import { navItems, site } from "@/content/site";
 
 export function SiteNav() {
@@ -50,8 +51,9 @@ export function SiteNav() {
       <div className="relative z-50 shell flex items-center justify-between gap-4 py-2">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center font-display text-[1.125rem] font-medium tracking-[-0.02em] text-fg md:text-[1.25rem]"
+          className="inline-flex min-h-11 items-center gap-2.5 font-display text-[1.125rem] font-medium tracking-[-0.02em] text-fg md:text-[1.25rem]"
         >
+          <Portrait size="nav" />
           {site.name}
         </Link>
 

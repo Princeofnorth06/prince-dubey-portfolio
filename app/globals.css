@@ -724,6 +724,36 @@ body {
   color: var(--color-fg-secondary);
 }
 
+.portrait {
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 18%;
+  background: var(--color-surface);
+}
+
+.portrait-nav {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--color-hairline);
+}
+
+.portrait-hero {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  border: 1px solid var(--color-hairline);
+  box-shadow: var(--shadow-studio);
+}
+
+.portrait-contact {
+  width: 168px;
+  height: 210px;
+  border-radius: 28px;
+  border: 1px solid var(--color-hairline);
+  box-shadow: var(--shadow-studio);
+}
+
 .site-header {
   position: sticky;
   top: 0;
