@@ -65,8 +65,11 @@ export function SiteNav() {
       <div
         id={panelId}
         ref={panelRef}
-        hidden={!open}
-        className="border-t border-hairline bg-surface md:hidden"
+        className={
+          open
+            ? "border-t border-hairline bg-surface md:hidden"
+            : "hidden"
+        }
       >
         <nav aria-label="Mobile" className="shell py-3">
           <ul className="flex flex-col">
