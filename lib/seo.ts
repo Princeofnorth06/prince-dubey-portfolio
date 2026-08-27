@@ -51,6 +51,7 @@ export function caseMetadata(study: CaseStudy): Metadata {
       description: site.hero.sentence,
     },
     twitter: {
+      card: "summary_large_image",
       title,
       description: site.hero.sentence,
     },
